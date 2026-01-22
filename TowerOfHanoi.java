@@ -26,16 +26,6 @@ public class TowerOfHanoi {
     // Part 3: Move counter (you'll add this)
     private static int moveCount = 0;
 
-    public static void initializeTowers(int n) {
-        ArrayList pegA = new ArrayList<>(Arrays.asList());
-        for(int i = 0; i < n; i++){
-            pegA.add(i);
-            pegA.sort();
-        }
-        ArrayList pegB = new ArrayList<>();
-        ArrayList pegC = new ArrayList<>();
-    }
-
 
     /**
      * PART 1: Implement the classic Tower of Hanoi solver
@@ -116,6 +106,20 @@ public class TowerOfHanoi {
         } else {
             System.out.println("WARNING: Not optimal.");
         }
+    }
+
+    static ArrayList pegA = new ArrayList<>();
+    static ArrayList pegB = new ArrayList<>();
+    static ArrayList pegC = new ArrayList<>();
+
+    public static void initializeTowers(int n) {
+        pegA = new ArrayList<>();
+        ArrayList pegA = new ArrayList<>();
+        for(int i = n; i < n; i--){
+            pegA.add(i);
+        }
+        pegB = new ArrayList<>();
+        pegC = new ArrayList<>();
     }
 
     public static void main(String[] args) {
