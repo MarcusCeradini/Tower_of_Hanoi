@@ -77,7 +77,6 @@ public class TowerOfHanoi {
             // TODO: Implement recursive case (3 steps)
             moveDisks(n - 1, source, auxiliary, destination);
 
-
             int disk = (int) sourcePeg.remove(sourcePeg.size() - 1);
             destinationPeg.add(disk);
 
