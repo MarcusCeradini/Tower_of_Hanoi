@@ -26,6 +26,24 @@ public class TowerOfHanoi {
     // Part 3: Move counter (you'll add this)
     private static int moveCount = 0;
 
+    static ArrayList<Integer> pegA = new ArrayList<>();
+    static ArrayList<Integer> pegB = new ArrayList<>();
+    static ArrayList<Integer> pegC = new ArrayList<>();
+
+
+    public static ArrayList getPeg(char disk){
+        switch (disk) {
+            case 'A':
+                return pegA;
+            case 'B':
+                return pegB;
+            case 'C':
+                return pegC;
+            default:
+                throw new Error("Invalid peg");
+        }
+    }
+
 
     /**
      * PART 1: Implement the classic Tower of Hanoi solver
@@ -45,15 +63,30 @@ public class TowerOfHanoi {
      */
     public static void moveDisks(int n, char source, char destination, char auxiliary) {
         // TODO: Implement base case
+        ArrayList sourcePeg = getPeg(source);
+        ArrayList destinationPeg = getPeg(destination);
         if(n == 1){
+
+            int disk = (int) sourcePeg.remove(sourcePeg.size() - 1);
+            destinationPeg.add(disk);
+
             System.out.println("Move disk " + n + " from " + source + " to " + destination);
             moveCount++;
+            displayTowers();
         } else {
             // TODO: Implement recursive case (3 steps)
             moveDisks(n - 1, source, auxiliary, destination);
-            System.out.println("Move disk " + n + " from " + source + " to " + auxiliary);
-            moveDisks(n - 1, auxiliary, destination, source);
+
+
+
+            int disk = (int) sourcePeg.remove(sourcePeg.size() - 1);
+            destinationPeg.add(disk);
+
             moveCount++;
+            System.out.println("Move disk " + n + " from " + source + " to " + auxiliary);
+            displayTowers();
+
+            moveDisks(n - 1, auxiliary, destination, source);
         }
 
     }
@@ -61,7 +94,6 @@ public class TowerOfHanoi {
     /**
      * update towers
      * get peg
-     * initialize towers
      *
      * PART 2: Add visualization
      *
@@ -81,6 +113,10 @@ public class TowerOfHanoi {
         // TODO: Implement tower visualization
         System.out.println("--- Tower State ---");
         // Display pegs A, B, C and their disks
+        System.out.println("A: " + pegA);
+        System.out.println("B: " + pegB);
+        System.out.println("C: " + pegC);
+        System.out.println();
     }
 
     /**
@@ -108,22 +144,14 @@ public class TowerOfHanoi {
         }
     }
 
-    static ArrayList pegA = new ArrayList<>();
-    static ArrayList pegB = new ArrayList<>();
-    static ArrayList pegC = new ArrayList<>();
-
     public static void initializeTowers(int n) {
-        pegA = new ArrayList<>();
-        ArrayList pegA = new ArrayList<>();
-        for(int i = n; i < n; i--){
+        for(int i = n; i >= 1; i--){
             pegA.add(i);
         }
-        pegB = new ArrayList<>();
-        pegC = new ArrayList<>();
     }
 
     public static void main(String[] args) {
-        int n = 3; // Start with 3 disks
+        int n = 4; // Start with 3 disks
 
         System.out.println("Tower of Hanoi - " + n + " disks");
         System.out.println("Moving disks from A to C using B\n");
@@ -132,14 +160,15 @@ public class TowerOfHanoi {
         moveCount = 0;
 
         // Solve the puzzle
-        moveDisks(n, 'A', 'C', 'B');
+        //moveDisks(n, 'A', 'C', 'B');
 
         // Display statistics
-        printStatistics(n);
+        //printStatistics(n);
 
         // Test with different numbers of disks
         System.out.println("\n\n=== Try with 4 disks ===");
         moveCount = 0;
+        initializeTowers(n);
         moveDisks(n, 'A', 'C', 'B');
         printStatistics(n);
     }
