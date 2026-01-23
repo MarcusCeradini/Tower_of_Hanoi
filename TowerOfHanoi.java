@@ -78,7 +78,6 @@ public class TowerOfHanoi {
             moveDisks(n - 1, source, auxiliary, destination);
 
 
-
             int disk = (int) sourcePeg.remove(sourcePeg.size() - 1);
             destinationPeg.add(disk);
 
@@ -151,10 +150,10 @@ public class TowerOfHanoi {
     }
 
     public static void main(String[] args) {
-        int n = 4; // Start with 3 disks
+        int n = 3; // Start with 3 disks
 
-        System.out.println("Tower of Hanoi - " + n + " disks");
-        System.out.println("Moving disks from A to C using B\n");
+//        System.out.println("Tower of Hanoi - " + n + " disks");
+//        System.out.println("Moving disks from A to C using B\n");
 
         // Reset move counter
         moveCount = 0;
@@ -166,7 +165,7 @@ public class TowerOfHanoi {
         //printStatistics(n);
 
         // Test with different numbers of disks
-        System.out.println("\n\n=== Try with 4 disks ===");
+        System.out.println("\n\n=== Try with " + n + " disks ===");
         moveCount = 0;
         initializeTowers(n);
         moveDisks(n, 'A', 'C', 'B');
